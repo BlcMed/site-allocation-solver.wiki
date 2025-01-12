@@ -1,6 +1,4 @@
-# Plan d'Optimisation des Installations et Affectation des Clients
-
-## Introduction
+# Introduction
 
 Une entreprise souhaite desservir $M$ clients, indexés par $i = 1, 2, \dots, M$, dans une zone interurbaine à partir d'un ensemble d'installations (usines ou entrepôts) qu'elle envisage de construire. Ces installations peuvent être implantées sur $N$ sites potentiels, indexés par $j = 1, 2, \dots, N$. Chaque site $j$ est caractérisé par :
 
@@ -11,16 +9,14 @@ Chaque client $i$ a une demande mensuelle aléatoire $d_i$ et peut être desserv
 Une condition de réalisabilité du problème est que:  
 $$\sum_i d_i \le \sum_j q_j$$
 
----
+# Modèle Mathématique
 
-## Modèle Mathématique
-
-### Variables de Décision
+## Variables de Décision
 
 - $x_{ij}$ : Quantité de produit fournie au client $i$ par le site $j$.
 - $s_j$ : Variable binaire indiquant si une installation est construite sur le site $j$ ($s_j = 1$) ou non ($s_j = 0$).
 
-### Fonction Objectif
+## Fonction Objectif
 
 Minimiser le coût total :  
 $$\min Z = \sum_{j=1}^M c_{j} s_{j} - \sum_{i=1}^N \sum_{j=1}^M r_{i,j} x_{i,j}$$
