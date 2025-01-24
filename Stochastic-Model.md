@@ -1,50 +1,50 @@
-# Modèle Stochastique
+# Variable Aléatoire
 
-## Variable Aléatoire
+The company cannot predict clients' exact demands with certainty, as these demands often depend on unpredictable external factors such as market fluctuations, consumer behavior, or unforeseen events. In this context, incorporating uncertainty into the modeling process becomes essential for optimizing strategic and operational decisions.
 
-L'entreprise ne peut pas prédire avec certitude les demandes exactes des clients, car celles-ci dépendent souvent de facteurs externes imprévisibles tels que les fluctuations du marché, les comportements des consommateurs ou des événements imprévus. Dans ce contexte, la prise en compte de l'incertitude dans la modélisation devient essentielle pour optimiser les décisions stratégiques et opérationnelles.
-
-Soit:
+Let:
 
 $$
 d_i(\xi) \in \mathbb{R}
 $$
 
-la demande stochastique du client $i$.
+be the stochastic demand of client $i$.
 
-## Variables de Décision de Premier et Deuxième Stages
+# be the stochastic demand of client
 
-Il n'est pas envisageable de construire un entrepôt après que les demandes ne soient plus stochastiques (ce n'est pas pratique dans des situations réalistes). Cependant, rien n'empêche de modifier la quantité servie à chaque client depuis un site une fois la demande connue.
+It is not feasible to build a warehouse after the demands are no longer stochastic (this is impractical in realistic scenarios). However, the quantity served to each client from a given site can still be adjusted once the demand is known.
 
-### Variables de décision de premier stage :
+## First-Stage Decision Variables:
+
 $$
 s_j \in \mathbb{B}
 $$
   
-1 si le site $j$ est utilisé, 0 sinon.
+1 if site $j$ is used, 0 otherwise.
 
-### Variables de décision de deuxième stage :
+## Second-Stage Decision Variables:
+
 $$
 x_{i,j}(\xi) \in \mathbb{B}
 $$
-  
-1 si le client $i$ est affecté au site $j$, 0 sinon.
 
-## Représentation Implicite du Programme Stochastique
+1 if client $i$ is assigned to site $j$, 0 otherwise.  
 
-**Fonction Objectif**
+# Implicit Representation of the Stochastic Program
+
+**Objective Function:**
 
 $$
 \min z = \sum_{j=1}^N c_{j}s_{j} - \mathbb{E}_{\xi}(Q(s_j, \xi))
 $$
 
-Où $Q(s_j, \xi)$ représente la solution du **problème de Recours** pour une réalisation donnée de la demande suivant :
+Where $Q(s_j, \xi)$ represents the solution of the Recourse Problem for a given realization of the demand:
 
 $$
 \min \sum_{i=1}^M \sum_{j=1}^N r_{i,j} x_{i,j}(\xi)
 $$
 
-**Sous contraintes :**
+**Such That :**
 
 $$
 \sum_{i=1}^M x_{i,j}(\xi) \leq q_j s_j, \quad \forall j \in [1, N]
@@ -58,18 +58,16 @@ $$
 x_{i,j} \geq 0, \quad \forall i \in \{1, \dots, N\},\ \forall j \in \{1, \dots, M\}
 $$
 
+# Equivalent Deterministic Program (EDP) for Discrete Scenario Realizations
 
-
-## PDE pour une Réalisation des Scénarios Discrets
-
-La demande $d_i$ peut prendre trois valeurs : $\overline{d_i}$, $(1 + \delta) \overline{d_i}$ ou $(1 - \delta) \overline{d_i}$. On note:
-$d_i,1 = \overline{d_i},\ d_i,1 = (1 + \delta) \overline{d_i}, \ d_i,1 = (1 - \delta) \overline{d_i}$ , Il y a donc trois scénarios possibles. On définit $x_{i,j,k}$ comme la variable $x_{i,j}$ pour le scénario $\xi_k$. Le programme déterministe équivalent (PDE) s'écrit :
+The demand $d_i$ can take three values: $\overline{d_i}$, $(1 + \delta) \overline{d_i}$ or $(1 - \delta) \overline{d_i}$. We denote:
+$d_{i,1} = \overline{d_i},\ d_{i,2} = (1 + \delta) \overline{d_i}, \ d_{i,3} = (1 - \delta) \overline{d_i}$ , Thus, there are three possible scenarios. Define $x_{i,j,k}$ as the variable $x_{i,j}$ for scenario $\xi_k$. The equivalent deterministic program (EDP) is written as: 
 
 $$
 \min \sum_{j=1}^N c_j s_j + \sum_{k=1}^3 p_k \sum_{i=1}^M \sum_{j=1}^N r_{i,j} x_{i,j,k}
 $$
 
-**Sous les contraintes :**
+**Such That :**
 
 $$
 \sum_{i=1}^M x_{i,j,k} \leq q_j s_j \quad \forall j \in [1, N],\ \forall k \in \set{1,2,3}
@@ -82,20 +80,7 @@ $$
 
 
 $$
-\sum_{j=1}^N x_{i,j,2} = (1 - \delta) \overline{d_i}, \quad \forall i \in [1, M]
-$$
-
-$$
-\sum_{i=1}^M x_{i,j,3} \leq q_j s_j, \quad \forall j \in [1, N]
-$$
-
-
-$$
-\sum_{j=1}^N x_{i,j,3} = (1 + \delta) \overline{d_i} \quad \forall i \in [1, M]
-$$
-
-$$
-x_{i,j,k} \geq 0, \quad \forall i \in [1, M], \ \forall j \in [1, N],\ \forall k \in \{1,2,3\}
+x_{i,j,k} \geq 0, \quad \forall i \in [1, M], \ \forall j \in [1, N],\ \forall k \in \set{1,2,3\}
 $$
 
 $$
