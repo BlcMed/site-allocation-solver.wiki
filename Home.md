@@ -38,31 +38,19 @@ $$
 
 ### Interpretation Of The Two-Stage Linear Formulation  
 
-$$
-\text{In this formulation: At the first stage, we make a "here-and-now" decision } x \text{ before the realization of the uncertain data } \xi \text{, viewed as a random vector, is known.}
-$$
 
-$$
-\text{At the second stage, after a realization of } \xi \text{ becomes available, we optimize our behavior by solving an appropriate optimization problem.}
-$$
+In this formulation: 
+At the first stage, we make a "here-and-now" decision $x$ before the realization of the uncertain data $\xi$, viewed as a random vector, is known. At the second stage, after a realization of $\xi$ becomes available, we optimize our behavior by solving an appropriate optimization problem.
 
-$$
-\text{At the first stage, we optimize (minimize in the above formulation) the cost } c^T x \text{ of the first-stage decision plus the expected cost of the (optimal) second-stage decision.}
-$$
+At the first stage, we optimize (minimize in the above formulation) the cost $c^T x$ of the first-stage decision plus the expected cost of the (optimal) second-stage decision.
 
 The second-stage problem can be viewed as:
 
-1. 
+1- An optimization problem describing our supposedly optimal behavior when the uncertain data is revealed.
 
-$$ \text{An optimization problem describing our supposedly optimal behavior when the uncertain data is revealed.} $$  
+2- A recourse action, where $W y$ compensates for any possible inconsistency in the system $T x \leq h$, and $q^T y$ is the cost of this recourse action.
 
-2. 
-
-$$ \text{A recourse action, where } W y \text{ compensates for any possible inconsistency in the system } T x \leq h, \text{ and } q^T y \text{ is the cost of this recourse action.} $$
-
-$$
-\text{The considered two-stage problem is linear because the objective functions and the constraints are linear.}
-$$
+The considered two-stage problem is linear because the objective functions and the constraints are linear.
 
 
 ---
